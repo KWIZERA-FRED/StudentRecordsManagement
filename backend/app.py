@@ -1,3 +1,4 @@
+
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from sqlalchemy.exc import IntegrityError
@@ -8,16 +9,24 @@ from models import Student, db
 app = Flask(__name__)
 app.config.from_object(Config)
 
+# Allow local development and deployed Vercel frontend
 CORS(app, resources={
-    r"/api/*": {"origins": "http://localhost:5173"}
+    r"/api/*": {
+        "origins": [
+            "http://localhost:5173",
+            "https://student-record-frontend-lyart.vercel.app",
+            "https://frontend-roan-one-20.vercel.app"
+        ]
+    }
 })
 
 db.init_app(app)
 
 with app.app_context():
     db.create_all()
-    
-#a function to validate the student data entered
+
+
+# Validate student data
 def validate_student(data):
     required_fields = [
         "studentId",
@@ -27,12 +36,13 @@ def validate_student(data):
         "year",
         "status"
     ]
-    
+
     for field in required_fields:
         if not isinstance(data.get(field), str) or not data[field].strip():
             return f"{field} is required"
-        if data["status"] not in ["Active", "Inactive"]:
-          return "Invalid student status"
+
+    if data["status"] not in ["Active", "Inactive"]:
+        return "Invalid student status"
 
     if data["year"] not in [
         "Year 1", "Year 2", "Year 3", "Year 4"
@@ -178,5 +188,3 @@ def get_stats():
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
-    
-    
