@@ -22,8 +22,22 @@ CORS(app, resources={
 
 db.init_app(app)
 
+# Create database tables if they don't exist
 with app.app_context():
-    db.create_all()
+    try:
+     db.create_all()
+     db.session.execute(db.text("SELECT 1"))
+     print("======================================")
+     print(" SUCCESS: Connected to Neon PostgreSQL!")
+     print(" Database tables are ready.")
+     print("======================================")
+     
+    except Exception as e:
+     print("======================================")
+     print(" ERROR: Database connection failed!")
+     print(f" Details: {e}")
+     print("======================================")
+     raise
 
 
 # Validate student data

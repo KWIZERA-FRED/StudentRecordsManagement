@@ -1,19 +1,38 @@
+
 from flask_sqlalchemy import SQLAlchemy
+
 db = SQLAlchemy()
 
+
 class Student(db.Model):
-    __tablename___ = "students"
-    
-    id  = db.Column(db.Integer, primary_key = True)
-    student_id = db.Column(db.String(20), unique = True, nullable=False)
+    __tablename__ = "students"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    student_id = db.Column(
+        db.String(20),
+        unique=True,
+        nullable=False
+    )
+
     name = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(120), nullable=False)
     course = db.Column(db.String(100), nullable=False)
     year = db.Column(db.String(20), nullable=False)
-    status = db.Column(db.String(20), nullable=False, default = "Active")
+
+    status = db.Column(
+        db.String(20),
+        nullable=False,
+        default="Active"
+    )
     
+    __table_args__ = (
+        db.Index("idx_students_status", "status"),
+        db.Index("idx_students_course", "course"),
+    )
+
     def to_dict(self):
-        return{
+        return {
             "id": self.id,
             "studentId": self.student_id,
             "name": self.name,
@@ -21,6 +40,4 @@ class Student(db.Model):
             "course": self.course,
             "year": self.year,
             "status": self.status
-            
         }
-    
