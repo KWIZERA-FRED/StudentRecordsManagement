@@ -53,15 +53,14 @@ StudentRecordsManagement/
 │   └── requirements.txt
 │
 ├── frontend/
-│   └── React application files
+│   └── src
+            └── app.jsx
 │
 ├── images/
 │   └── Student Record.jpeg
 │
 └── README.md
 ```
-
-*Note: Adjust the structure to match the actual repository.*
 
 ## Installation and Setup
 
@@ -133,7 +132,6 @@ Start the development server:
 npm run dev
 ```
 
-*These commands assume your frontend uses Vite.*
 
 ## Deployment
 
