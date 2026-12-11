@@ -8,7 +8,7 @@ A web-based application designed to simplify student information management thro
 
 ## Application Preview
 
-![Student Records Management System](images/Student%20Record.jpeg)
+![Student Records Management System](images/Students%20Records.jpeg)
 
 ## Features
 
